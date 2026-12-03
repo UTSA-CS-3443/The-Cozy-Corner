@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<!-- VIEW: Figma frame "5 · Manage Notes" (Delete): tick notes, then "Delete selected". -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.teamprism.cozycorner.controller.ManageNotesController"
+            styleClass="page-scroll" stylesheets="@cozy.css" fitToWidth="true" hbarPolicy="NEVER"
+            prefWidth="1022.0" prefHeight="800.0">
+    <content>
+        <VBox styleClass="page">
+            <children>
+                <HBox styleClass="page-head">
+                    <children>
+                        <VBox>
+                            <children>
+                                <Label styleClass="page-title" text="Manage Notes" />
+                                <Label styleClass="page-sub" text="Select the notes you&#8217;re done with and clear them away." />
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <HBox styleClass="head-actions" spacing="12.0">
+                            <children>
+                                <Button styleClass="btn,btn-ghost" text="Back to notes" onAction="#handleBack" mnemonicParsing="false" />
+                                <Button fx:id="deleteButton" styleClass="btn,btn-danger" text="Delete selected (0)" onAction="#handleDelete" disable="true" mnemonicParsing="false" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+
+                <StackPane fx:id="tableHolder" alignment="TOP_LEFT">
+                    <children>
+                        <VBox styleClass="table-card" maxWidth="980.0">
+                            <children>
+                                <HBox styleClass="mhead" alignment="CENTER_LEFT">
+                                    <children>
+                                        <StackPane styleClass="col-check" alignment="CENTER_LEFT">
+                                            <children>
+                                                <CheckBox fx:id="selectAllBox" styleClass="check" onAction="#handleSelectAll" mnemonicParsing="false" />
+                                            </children>
+                                        </StackPane>
+                                        <Label styleClass="mhead-label" text="SELECT ALL" onMouseClicked="#handleSelectAll" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                                        <Label styleClass="mhead-label,col-type" text="TYPE" />
+                                        <Label styleClass="mhead-label,col-date" text="CREATED" />
+                                        <Label styleClass="mhead-label,col-prev" text="PREVIEW" />
+                                    </children>
+                                </HBox>
+                                <VBox fx:id="rowsBox" />
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+
+                <HBox fx:id="headsUp" styleClass="headsup" alignment="CENTER_LEFT" spacing="12.0" maxWidth="-Infinity">
+                    <children>
+                        <Circle radius="4.0" styleClass="dot-rose" />
+                        <Label text="Heads up: deleted notes are gone for good, so double-check what&#8217;s selected." />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

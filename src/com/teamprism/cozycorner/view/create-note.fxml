@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- VIEW: Figma frame "3 · New Note" (Create): the shared form plus a live preview sticky. -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.teamprism.cozycorner.controller.CreateNoteController"
+            styleClass="page-scroll" stylesheets="@cozy.css" fitToWidth="true" hbarPolicy="NEVER"
+            prefWidth="1022.0" prefHeight="800.0">
+    <content>
+        <VBox styleClass="page">
+            <children>
+                <VBox styleClass="page-head">
+                    <children>
+                        <Label styleClass="page-title" text="New Note" />
+                        <Label styleClass="page-sub" text="Jot it down and we&#8217;ll keep it safe." />
+                    </children>
+                </VBox>
+
+                <HBox fx:id="formLayout" spacing="42.0">
+                    <children>
+                        <VBox styleClass="card" prefWidth="484.0" maxWidth="484.0" minWidth="330.0" HBox.hgrow="SOMETIMES">
+                            <children>
+                                <fx:include fx:id="form" source="note-form.fxml" />
+                                <HBox styleClass="form-actions" alignment="CENTER_LEFT" spacing="12.0">
+                                    <children>
+                                        <Button styleClass="btn,btn-primary" text="Save note" onAction="#handleSave" mnemonicParsing="false" />
+                                        <Button styleClass="btn,btn-ghost" text="Cancel" onAction="#handleCancel" mnemonicParsing="false" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label styleClass="kbd-hint" text="Ctrl + S to save" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="previewColumn" styleClass="preview-col" prefWidth="260.0" minWidth="240.0">
+                            <children>
+                                <Label styleClass="eyebrow" text="LIVE PREVIEW" />
+                                <StackPane fx:id="previewHolder" styleClass="preview-holder" alignment="TOP_LEFT" />
+                                <Label styleClass="preview-note" wrapText="true" text="Your sticky will show up on the dashboard just like this." />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

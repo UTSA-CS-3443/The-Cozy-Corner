@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- VIEW: Figma frame "2 · My Notes" (Read). DashboardController fills the grid with sticky notes. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.teamprism.cozycorner.controller.DashboardController"
+      styleClass="page,page-fixed" stylesheets="@cozy.css" prefWidth="1022.0" prefHeight="800.0">
+    <fx:define>
+        <ToggleGroup fx:id="filterGroup" />
+    </fx:define>
+    <children>
+        <HBox styleClass="page-head" minHeight="-Infinity">
+            <children>
+                <VBox>
+                    <children>
+                        <Label styleClass="page-title" text="My Notes" />
+                        <Label fx:id="subtitle" styleClass="page-sub" text="6 little notes, all saved and cozy." />
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button styleClass="btn,btn-primary,head-btn" text="+  New Note" onAction="#handleNewNote" mnemonicParsing="false" />
+            </children>
+        </HBox>
+
+        <HBox styleClass="toolbar" alignment="CENTER_LEFT" spacing="16.0" minHeight="-Infinity">
+            <children>
+                <HBox styleClass="search" alignment="CENTER_LEFT" spacing="10.0" minHeight="-Infinity">
+                    <children>
+                        <Region styleClass="search-ring" />
+                        <TextField fx:id="searchField" styleClass="search-field" promptText="Search your notes&#8230;" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="clearSearchButton" styleClass="search-clear" text="&#215;" onAction="#handleClearSearch" visible="false" managed="false" mnemonicParsing="false" />
+                    </children>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                    <children>
+                        <ToggleButton styleClass="chip" text="All" userData="All" toggleGroup="$filterGroup" selected="true" mnemonicParsing="false" />
+                        <ToggleButton styleClass="chip" text="Notes" userData="Note" toggleGroup="$filterGroup" mnemonicParsing="false" />
+                        <ToggleButton styleClass="chip" text="Reminders" userData="Reminder" toggleGroup="$filterGroup" mnemonicParsing="false" />
+                        <ToggleButton styleClass="chip" text="Thoughts" userData="Thought" toggleGroup="$filterGroup" mnemonicParsing="false" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <ScrollPane fx:id="gridScroll" styleClass="grid-scroll" fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" VBox.vgrow="ALWAYS">
+            <content>
+                <FlowPane fx:id="grid" styleClass="grid" hgap="24.0" vgap="26.0" />
+            </content>
+        </ScrollPane>
+    </children>
+</VBox>

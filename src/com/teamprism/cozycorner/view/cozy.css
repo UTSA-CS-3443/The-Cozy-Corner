@@ -1,0 +1,577 @@
+/* =====================================================================
+   The Cozy Corner - JavaFX stylesheet for every view.
+   Colours, fonts and sizes come from the Figma prototype.
+   Fonts are bundled in view/fonts and loaded by MainApp:
+     Playfair Display (headings), Nunito (text), Caveat (handwriting).
+   ===================================================================== */
+
+/* ---------- palette (looked up by name below) ---------- */
+.root {
+    ink: #4A2A3D;
+    ink-2: #5E4352;
+    muted: #8F7584;
+    rose: #C45E7E;
+    rose-dark: #9C3F60;
+    rose-soft: #F9E2EA;
+    rose-tint: #FCEEF2;
+    line: #F1DCE3;
+    line-soft: #F5E7EB;
+    paper: #FFFAF6;
+    cream: #FFF5EF;
+    sticky-pink: #F6CFDB;
+    sticky-lavender: #E6DBF5;
+    sticky-yellow: #FAF0C4;
+    sticky-mint: #DCEEE2;
+    sticky-peach: #FCE1CB;
+
+    -fx-font-family: "Nunito";
+    -fx-font-size: 15px;
+    -fx-background-color: cream;
+}
+
+.app-root, .shell, .content-holder, .welcome {
+    -fx-background-color: cream;
+}
+
+.label {
+    -fx-text-fill: ink;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 0 20 0 20;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-font-family: "Nunito";
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.btn-primary {
+    -fx-background-color: rose;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(156, 63, 96, 0.40), 16, 0, 0, 6);
+}
+.btn-primary:hover { -fx-background-color: #B8526F; }
+.btn-primary:pressed { -fx-background-color: rose-dark; }
+
+.btn-danger {
+    -fx-background-color: rose-dark;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(156, 63, 96, 0.40), 16, 0, 0, 6);
+}
+.btn-danger:hover { -fx-background-color: #8A3453; }
+
+.btn-ghost {
+    -fx-background-color: white;
+    -fx-border-color: rose;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: rose-dark;
+}
+.btn-ghost:hover { -fx-background-color: rose-tint; }
+
+.btn:disabled { -fx-opacity: 0.45; -fx-effect: null; }
+/* keyboard focus only (JavaFX 19+); clicking with the mouse shows no ring */
+.btn:focus-visible { -fx-border-color: rose-dark; -fx-border-width: 1.5px; }
+.btn-ghost:focus-visible { -fx-border-width: 2px; }
+
+/* ---------- sidebar (main-view.fxml) ---------- */
+.sidebar {
+    -fx-background-color: paper;
+    -fx-border-color: transparent line transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 38 24 24 24;
+}
+.brand {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 0 8;
+    -fx-cursor: hand;
+}
+.brand-name {
+    -fx-font-family: "Playfair Display";
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-font-size: 26px;
+}
+.brand-tag {
+    -fx-font-family: "Caveat";
+    -fx-font-size: 18px;
+    -fx-text-fill: rose;
+}
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 12;
+    -fx-pref-height: 44px;
+    -fx-padding: 0 16 0 16;
+    -fx-font-family: "Nunito SemiBold";
+    -fx-font-size: 15px;
+    -fx-text-fill: ink-2;
+    -fx-cursor: hand;
+}
+.nav-item:hover { -fx-background-color: rose-tint; }
+.nav-item.active { -fx-background-color: rose-soft; -fx-text-fill: rose-dark; }
+
+.dot-rose { -fx-fill: rose; }
+.dot-pink { -fx-fill: sticky-pink; }
+.dot-lavender { -fx-fill: #B79DE6; }
+.dot-gold { -fx-fill: #E7B43B; }
+.dot-green { -fx-fill: #79B792; }
+
+.quote-card {
+    -fx-background-color: sticky-yellow;
+    -fx-background-radius: 14;
+    -fx-padding: 16 18 14 18;
+}
+.quote-text {
+    -fx-font-family: "Caveat";
+    -fx-font-size: 24px;
+}
+.quote-label {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: muted;
+    -fx-padding: 6 0 0 0;
+}
+
+/* soft circles in the top-right corner of every screen */
+.corner-glow-pink { -fx-fill: #FCE5EC; }
+.corner-glow-lavender { -fx-fill: #EFE7F9; }
+
+/* ---------- page layout ---------- */
+.page {
+    -fx-padding: 44 56 40 58;
+    -fx-background-color: transparent;
+}
+.page-fixed { -fx-padding: 44 40 0 58; }
+.page-head { -fx-padding: 0 0 26 0; }
+.page-title {
+    -fx-font-family: "Playfair Display";
+    -fx-font-weight: bold;
+    -fx-font-size: 44px;
+}
+.page-sub {
+    -fx-font-size: 15px;
+    -fx-text-fill: muted;
+    -fx-padding: 6 0 0 0;
+}
+.head-btn { -fx-translate-y: 12; }
+.head-actions { -fx-padding: 12 0 0 0; }
+.eyebrow {
+    -fx-font-family: "Nunito ExtraBold";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: muted;
+}
+
+/* scroll panes are see-through, with a slim rose scrollbar */
+.scroll-pane, .scroll-pane > .viewport, .page-scroll, .grid-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10px;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #EBD3DB;
+    -fx-background-radius: 999;
+    -fx-background-insets: 2;
+}
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- dashboard: search + filter chips ---------- */
+.toolbar { -fx-padding: 0 16 18 0; }
+.search {
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999;
+    -fx-pref-width: 320px;
+    -fx-min-width: 220px;
+    -fx-pref-height: 46px;
+    -fx-padding: 0 14 0 18;
+}
+.search-ring {
+    -fx-border-color: muted;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999;
+    -fx-min-width: 11px; -fx-pref-width: 11px; -fx-max-width: 11px;
+    -fx-min-height: 11px; -fx-pref-height: 11px; -fx-max-height: 11px;
+}
+.search-field, .search-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-font-size: 15px;
+    -fx-text-fill: ink;
+    -fx-prompt-text-fill: #A8939F;
+    -fx-highlight-fill: sticky-pink;
+    -fx-highlight-text-fill: ink;
+}
+.search-clear {
+    -fx-background-color: transparent;
+    -fx-text-fill: muted;
+    -fx-font-size: 18px;
+    -fx-padding: 0 4 2 4;
+    -fx-cursor: hand;
+}
+
+.chip {
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999;
+    -fx-pref-height: 36px;
+    -fx-padding: 0 16 0 16;
+    -fx-font-family: "Nunito";
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: ink-2;
+    -fx-cursor: hand;
+}
+.chip:hover { -fx-border-color: rose; }
+.chip:selected { -fx-background-color: rose; -fx-border-color: rose; -fx-text-fill: white; }
+
+.grid { -fx-padding: 14 16 40 4; }
+
+/* ---------- sticky notes (StickyNoteCard) ---------- */
+.sticky {
+    -fx-background-radius: 4;
+    -fx-padding: 24 20 20 20;
+    -fx-effect: dropshadow(gaussian, rgba(74, 42, 61, 0.16), 22, 0, 0, 8);
+}
+.sticky.c-pink { -fx-background-color: sticky-pink; }
+.sticky.c-lavender { -fx-background-color: sticky-lavender; }
+.sticky.c-yellow { -fx-background-color: sticky-yellow; }
+.sticky.c-mint { -fx-background-color: sticky-mint; }
+.sticky.c-peach { -fx-background-color: sticky-peach; }
+.sticky.clickable { -fx-cursor: hand; }
+.sticky.clickable:hover {
+    -fx-translate-y: -3;
+    -fx-effect: dropshadow(gaussian, rgba(74, 42, 61, 0.24), 28, 0, 0, 12);
+}
+.sticky.clickable:focus-visible { -fx-border-color: rose-dark; -fx-border-width: 1.5px; -fx-border-radius: 4; }
+.sticky.highlight { -fx-border-color: rose; -fx-border-width: 2px; -fx-border-radius: 4; }
+
+.tape {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-rotate: -1.5;
+}
+.badge {
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-family: "Nunito ExtraBold";
+    -fx-font-size: 10px;
+}
+.sticky-date { -fx-font-size: 12px; -fx-text-fill: muted; }
+.sticky-title {
+    -fx-font-family: "Nunito";
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+}
+.sticky-body {
+    -fx-font-family: "Caveat";
+    -fx-font-size: 21px;
+    -fx-text-fill: ink-2;
+}
+.sticky-body.placeholder { -fx-opacity: 0.55; }
+.sticky-hint { -fx-font-size: 12px; -fx-text-fill: rose; }
+
+/* ---------- empty states ---------- */
+.empty {
+    -fx-background-color: paper;
+    -fx-background-radius: 18;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-style: segments(7, 5);
+    -fx-border-radius: 18;
+    -fx-padding: 30 36 30 36;
+}
+.empty-title { -fx-font-family: "Caveat"; -fx-font-size: 31px; -fx-text-alignment: center; }
+.empty-text { -fx-text-fill: muted; -fx-padding: 0 0 10 0; -fx-text-alignment: center; }
+
+/* ---------- forms (note-form.fxml, create and edit) ---------- */
+.card {
+    -fx-background-color: paper;
+    -fx-background-radius: 20;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 20;
+    -fx-padding: 30 30 28 30;
+}
+.field {
+    -fx-spacing: 8;
+    -fx-padding: 0 0 22 0;
+}
+.field-label {
+    -fx-font-family: "Nunito ExtraBold";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: muted;
+}
+.field-error { -fx-text-fill: rose-dark; -fx-font-size: 13px; }
+
+.input {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12;
+    -fx-pref-height: 46px;
+    -fx-padding: 0 15 0 15;
+    -fx-font-size: 15px;
+    -fx-text-fill: ink;
+    -fx-prompt-text-fill: #B6A3AE;
+    -fx-highlight-fill: sticky-pink;
+    -fx-highlight-text-fill: ink;
+}
+.input:focused { -fx-border-color: rose; }
+.input.invalid { -fx-border-color: rose-dark; -fx-border-width: 2px; }
+
+.note-area {
+    -fx-background-color: line, white;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 4;
+    -fx-font-family: "Caveat";
+    -fx-font-size: 22px;
+    -fx-text-fill: ink;
+    -fx-prompt-text-fill: #B6A3AE;
+    -fx-highlight-fill: sticky-pink;
+    -fx-highlight-text-fill: ink;
+}
+.note-area:focused { -fx-background-color: rose, white; }
+.note-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-padding: 6 10 6 10;
+}
+.note-area .scroll-pane { -fx-background-color: transparent; }
+
+.pill {
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999;
+    -fx-pref-height: 34px;
+    -fx-padding: 0 15 0 15;
+    -fx-font-family: "Nunito";
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: ink;
+    -fx-cursor: hand;
+}
+.pill:hover { -fx-border-color: rose; }
+.pill:selected { -fx-background-color: rose; -fx-border-color: rose; -fx-text-fill: white; }
+
+.swatch {
+    -fx-min-width: 30px; -fx-pref-width: 30px; -fx-max-width: 30px;
+    -fx-min-height: 30px; -fx-pref-height: 30px; -fx-max-height: 30px;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(74, 42, 61, 0.12);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999;
+    -fx-cursor: hand;
+}
+.swatch.c-pink { -fx-background-color: sticky-pink; }
+.swatch.c-lavender { -fx-background-color: sticky-lavender; }
+.swatch.c-yellow { -fx-background-color: sticky-yellow; }
+.swatch.c-mint { -fx-background-color: sticky-mint; }
+.swatch.c-peach { -fx-background-color: sticky-peach; }
+.swatch:hover { -fx-scale-x: 1.08; -fx-scale-y: 1.08; }
+.swatch:selected {
+    -fx-border-color: ink;
+    -fx-border-width: 2px;
+    -fx-border-insets: -4;
+    -fx-border-radius: 999;
+}
+
+.form-actions { -fx-padding: 4 0 0 0; }
+.form-meta { -fx-font-size: 13px; -fx-text-fill: muted; -fx-padding: 0 0 18 0; }
+.kbd-hint { -fx-font-size: 12px; -fx-text-fill: #B09AA6; }
+
+.preview-col { -fx-spacing: 14; }
+.preview-holder { -fx-padding: 8 0 0 0; }
+.preview-note { -fx-font-size: 13.5px; -fx-text-fill: muted; -fx-padding: 6 0 0 0; }
+
+/* ---------- edit: "Your notes" list ---------- */
+.note-list, .note-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+.note-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4 9 0;
+}
+.note-row {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12;
+    -fx-min-height: 57px;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+.note-list .list-cell:hover .note-row { -fx-border-color: #E3B6C5; }
+.note-list .list-cell:selected .note-row { -fx-background-color: rose-soft; -fx-border-color: rose; }
+.row-title { -fx-font-family: "Nunito SemiBold"; -fx-font-size: 14.5px; }
+.row-meta { -fx-font-size: 11.5px; -fx-text-fill: muted; }
+
+.row-dot {
+    -fx-min-width: 11px; -fx-pref-width: 11px; -fx-max-width: 11px;
+    -fx-min-height: 11px; -fx-pref-height: 11px; -fx-max-height: 11px;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(74, 42, 61, 0.08);
+    -fx-border-radius: 999;
+}
+.row-dot.c-pink { -fx-background-color: sticky-pink; }
+.row-dot.c-lavender { -fx-background-color: sticky-lavender; }
+.row-dot.c-yellow { -fx-background-color: sticky-yellow; }
+.row-dot.c-mint { -fx-background-color: sticky-mint; }
+.row-dot.c-peach { -fx-background-color: sticky-peach; }
+
+/* ---------- manage: the table ---------- */
+.table-card {
+    -fx-background-color: paper;
+    -fx-background-radius: 20;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 20;
+    -fx-padding: 6 22 8 22;
+}
+.mhead {
+    -fx-padding: 14 8 14 8;
+    -fx-border-color: transparent transparent line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.mhead-label {
+    -fx-font-family: "Nunito ExtraBold";
+    -fx-font-size: 11px;
+    -fx-text-fill: muted;
+    -fx-cursor: hand;
+}
+.mrow {
+    -fx-pref-height: 46px;
+    -fx-min-height: 46px;
+    -fx-padding: 0 8 0 8;
+    -fx-border-color: transparent transparent line-soft transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cursor: hand;
+}
+.mrow:hover { -fx-background-color: rose-tint; -fx-background-radius: 8; }
+.mrow.on { -fx-background-color: #F8DDE6; -fx-background-radius: 8; }
+.mrow:focus-visible { -fx-border-color: transparent transparent rose transparent; }
+.col-check { -fx-min-width: 46px; -fx-pref-width: 46px; -fx-max-width: 46px; }
+.col-type { -fx-min-width: 134px; -fx-pref-width: 134px; }
+.col-date { -fx-min-width: 118px; -fx-pref-width: 118px; }
+.col-prev { -fx-min-width: 150px; -fx-pref-width: 150px; -fx-max-width: 150px; }
+.cell-title { -fx-font-family: "Nunito SemiBold"; -fx-font-size: 14.5px; }
+.cell-muted { -fx-font-size: 14px; -fx-text-fill: muted; }
+.cell-preview { -fx-font-family: "Caveat"; -fx-font-size: 19px; -fx-text-fill: ink-2; }
+
+.check .box {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-border-color: muted;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 5;
+    -fx-padding: 3;
+}
+.check:selected .box, .check:indeterminate .box {
+    -fx-background-color: rose;
+    -fx-border-color: rose;
+}
+.check:selected .mark, .check:indeterminate .mark { -fx-background-color: white; }
+.check:focused .box { -fx-border-color: rose-dark; }
+
+.headsup {
+    -fx-background-color: sticky-yellow;
+    -fx-background-radius: 10;
+    -fx-padding: 12 18 12 18;
+}
+.headsup .label { -fx-font-size: 14px; -fx-text-fill: ink-2; }
+.page > .headsup { -fx-translate-y: 24; }
+
+/* ---------- toast + dialog (built by MainController) ---------- */
+.toast {
+    -fx-background-color: ink;
+    -fx-background-radius: 999;
+    -fx-padding: 13 22 13 22;
+    -fx-effect: dropshadow(gaussian, rgba(74, 42, 61, 0.45), 24, 0, 0, 10);
+}
+.toast-dot { -fx-fill: sticky-pink; }
+.toast-text { -fx-text-fill: white; -fx-font-family: "Nunito SemiBold"; -fx-font-size: 14.5px; }
+
+.dialog-backdrop { -fx-background-color: rgba(74, 42, 61, 0.28); }
+.dialog {
+    -fx-background-color: paper;
+    -fx-background-radius: 20;
+    -fx-padding: 28 28 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(74, 42, 61, 0.40), 40, 0, 0, 16);
+}
+.dialog-title { -fx-font-family: "Playfair Display"; -fx-font-weight: bold; -fx-font-size: 26px; }
+.dialog-text { -fx-text-fill: muted; }
+
+/* ---------- welcome (welcome-view.fxml) ---------- */
+.glow-pink { -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(250, 210, 224, 0.95) 0%, rgba(250, 210, 224, 0) 100%); }
+.glow-peach { -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(253, 220, 190, 0.95) 0%, rgba(253, 220, 190, 0) 100%); }
+.glow-lavender { -fx-fill: radial-gradient(center 50% 50%, radius 50%, rgba(228, 216, 246, 1) 0%, rgba(228, 216, 246, 0) 100%); }
+
+.deco {
+    -fx-background-radius: 4;
+    -fx-padding: 36 24 24 24;
+    -fx-effect: dropshadow(gaussian, rgba(74, 42, 61, 0.16), 22, 0, 0, 8);
+}
+.deco.c-pink { -fx-background-color: sticky-pink; }
+.deco.c-lavender { -fx-background-color: sticky-lavender; }
+.deco.c-yellow { -fx-background-color: sticky-yellow; }
+.deco.c-mint { -fx-background-color: sticky-mint; }
+.deco-text {
+    -fx-font-family: "Caveat";
+    -fx-font-size: 26px;
+    -fx-text-fill: ink-2;
+}
+
+.hero-eyebrow {
+    -fx-font-family: "Nunito ExtraBold";
+    -fx-font-size: 13px;
+    -fx-text-fill: rose;
+}
+.hero-title {
+    -fx-font-family: "Playfair Display ExtraBold";
+    -fx-font-style: italic;
+    -fx-font-size: 84px;
+}
+.hero-sub { -fx-font-size: 18px; -fx-text-fill: muted; }
+.hero-btn {
+    -fx-pref-height: 56px;
+    -fx-min-height: 56px;
+    -fx-padding: 0 34 0 34;
+    -fx-font-size: 17px;
+}
+.hero-small { -fx-font-size: 12px; -fx-text-fill: muted; }
+.team-pill {
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-border-color: line;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999;
+    -fx-padding: 9 20 9 20;
+}
+.team-pill-label { -fx-font-weight: bold; -fx-text-fill: rose; -fx-font-size: 14px; }
+.team-pill-names { -fx-text-fill: ink-2; -fx-font-size: 14px; }

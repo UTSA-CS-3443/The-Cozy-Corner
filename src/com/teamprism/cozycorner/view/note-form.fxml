@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  VIEW: the note fields shared by create-note.fxml and edit-note.fxml (via fx:include).
+  Each toggle's userData is the value saved in the model.
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.teamprism.cozycorner.controller.NoteFormController"
+      stylesheets="@cozy.css">
+    <fx:define>
+        <ToggleGroup fx:id="typeGroup" />
+        <ToggleGroup fx:id="colorGroup" />
+    </fx:define>
+    <children>
+        <VBox fx:id="titleBox" styleClass="field">
+            <children>
+                <Label styleClass="field-label" text="TITLE" />
+                <TextField fx:id="titleField" styleClass="input" promptText="Give it a little title&#8230;" />
+                <Label fx:id="titleError" styleClass="field-error" text="Every note needs a title &#8212; even a tiny one." visible="false" managed="false" />
+            </children>
+        </VBox>
+
+        <VBox styleClass="field">
+            <children>
+                <Label styleClass="field-label" text="TYPE" />
+                <HBox spacing="8.0">
+                    <children>
+                        <ToggleButton styleClass="pill" text="Note" userData="Note" toggleGroup="$typeGroup" mnemonicParsing="false" />
+                        <ToggleButton styleClass="pill" text="Reminder" userData="Reminder" toggleGroup="$typeGroup" mnemonicParsing="false" />
+                        <ToggleButton styleClass="pill" text="Thought" userData="Thought" toggleGroup="$typeGroup" mnemonicParsing="false" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox styleClass="field">
+            <children>
+                <Label styleClass="field-label" text="YOUR NOTE" />
+                <TextArea fx:id="contentField" styleClass="note-area" promptText="Write whatever&#8217;s on your mind&#8230;" wrapText="true" prefRowCount="3" prefHeight="104.0" />
+            </children>
+        </VBox>
+
+        <VBox styleClass="field">
+            <children>
+                <Label styleClass="field-label" text="STICKY COLOR" />
+                <HBox spacing="10.0">
+                    <children>
+                        <ToggleButton styleClass="swatch,c-pink" userData="pink" toggleGroup="$colorGroup" accessibleText="Pink" mnemonicParsing="false" />
+                        <ToggleButton styleClass="swatch,c-lavender" userData="lavender" toggleGroup="$colorGroup" accessibleText="Lavender" mnemonicParsing="false" />
+                        <ToggleButton styleClass="swatch,c-yellow" userData="yellow" toggleGroup="$colorGroup" accessibleText="Yellow" mnemonicParsing="false" />
+                        <ToggleButton styleClass="swatch,c-mint" userData="mint" toggleGroup="$colorGroup" accessibleText="Mint" mnemonicParsing="false" />
+                        <ToggleButton styleClass="swatch,c-peach" userData="peach" toggleGroup="$colorGroup" accessibleText="Peach" mnemonicParsing="false" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>
